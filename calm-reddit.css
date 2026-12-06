@@ -1,7 +1,8 @@
 /* calm-reddit — old.reddit in ink and paper.
    One stylesheet, no script. Calm's tokens (tokens.css), light and dark, following the OS.
    A reader's sheet: titles carry the page in Yrsa; scores, ranks and bylines fade back; pictures
-   rest in grey until you look at them. Vote arrows, the action row and the submit boxes go.
+   rest in grey until you look at them. Post vote arrows, the action row and the submit boxes go;
+   comments keep their arrows, quiet.
    Scoped exception (CLAUDE.md): the redrawn mark keeps clay in its eyes and antenna tip, and your
    own upvoted score stays clay.
    Every declaration is !important, because a user sheet otherwise loses to reddit's own CSS.
@@ -212,10 +213,11 @@
     margin-top: 0.4rem !important;
   }
 
-  /* a reader's sheet: no vote arrows, and only the comment count (and any NSFW mark) under a post.
-     The score stays, dim, as a hint of how much talk there is. Chosen in review, 2026-12-06. */
-  .midcol .arrow { display: none !important; }
-  .thing .midcol { width: 2.75rem !important; margin-top: 0.35rem !important; }
+  /* a reader's sheet: no vote arrows on posts, and only the comment count (and any NSFW mark) under
+     a post. The score stays, dim, as a hint of how much talk there is. Chosen in review, 2026-12-06.
+     Comments keep their arrows, quiet (below). */
+  .link .midcol .arrow { display: none !important; }
+  .link .midcol { width: 2.75rem !important; margin-top: 0.35rem !important; }
   .flat-list.buttons li:not(.first):not(:has(.nsfw-stamp)) { display: none !important; }
 
   /* votes: present, quiet; your own upvote keeps a touch of clay */

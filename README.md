@@ -13,7 +13,8 @@ Scores, ranks and bylines fade back so the words carry the page.
 Pictures rest in grey and come back to colour when you look at them.
 It follows your OS into light or dark.
 
-The voting arrows, the share-save-hide row and the submit boxes go.
+The voting arrows on posts, the share-save-hide row and the submit boxes go.
+Comments keep their arrows, quiet until you hover.
 Each post keeps its comment count, and a dim score as a hint of how busy it is.
 
 reddit stays recognisable.

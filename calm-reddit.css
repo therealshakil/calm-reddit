@@ -79,9 +79,18 @@
   #header {
     background: var(--calm-card) !important;
     border-bottom: 1px solid var(--calm-line) !important;
+    height: auto !important;
   }
 
+  /* live reddit pins these to a fixed-height header; let them flow so the bar and the logo
+     stack instead of overlapping (seen on the real page, 2026-12-06) */
+  #sr-header-area { position: relative !important; top: auto !important; }
+
   #header-bottom-left {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
     display: flex !important;
     align-items: baseline !important;
     flex-wrap: wrap !important;
@@ -305,7 +314,13 @@
   .flat-list.buttons a.comments:link, .flat-list.buttons a.comments:visited { opacity: 1 !important; }
 
   /* the side */
-  .side { margin-top: 1.5rem !important; margin-right: 1.25rem !important; }
+  .side {
+    margin-top: 1.5rem !important;
+    margin-right: 1.25rem !important;
+    background: transparent !important;
+  }
+
+  .side .spacer, .side .sidebox { background: transparent !important; }
 
   #search input[name="q"] {
     background: var(--calm-card) !important;
@@ -323,6 +338,13 @@
   .side .spacer:has(> .sidebox.submit),
   .side .spacer:has(> .sidebox.create) { display: none !important; }
 
+  /* and the account-activity link, and reddit's verify-your-email banner (removed on request, 2026-12-06).
+     The banner's class isn't in reddit's published templates; its stylesheet is email-collection-banner,
+     so it's matched by that stem. */
+  .side .spacer:has(a[href*="account-activity"]),
+  .account-activity-box, .side .account-activity,
+  [class*="email-collection"], [id*="email-collection"] { display: none !important; }
+
   .sidebox .morelink {
     background: transparent !important;
     border: 1px solid var(--calm-line) !important;
@@ -338,8 +360,6 @@
   .sidebox .morelink a:link, .sidebox .morelink a:visited { color: var(--calm-fg) !important; }
   .sidebox .nub { display: none !important; }
   .side .sidebox.create .spacer-text { color: var(--calm-dim) !important; font-size: 0.78rem !important; }
-  .side .account-activity a { color: var(--calm-dim) !important; font-size: 0.78rem !important; }
-
   /* next page: drawn like the tabs, the list's last line, not a control */
   .nav-buttons {
     font-family: var(--calm-font-serif) !important;
